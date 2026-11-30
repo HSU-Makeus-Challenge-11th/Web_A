@@ -1,16 +1,44 @@
 import { useState, type SubmitEvent } from "react";
-import { SAMPLE_MEMBER } from "./sample-member";
+import { useQuery } from "@tanstack/react-query";
+import { meQueryOptions, type MemberInfo } from "@/api/members/me";
+import { useUpdateMeMutation } from "@/hooks/use-update-me-mutation";
 
 const LABEL_CLASS = "mb-1.5 block text-sm font-semibold text-gray-900";
 const INPUT_CLASS =
   "h-12 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none focus:border-gray-900";
 
 export function MyEditPage() {
-  const [nickname, setNickname] = useState(SAMPLE_MEMBER.nickname);
+  // 헤더, 마이페이지와 같은 query key라서 캐시를 함께 사용함
+  const meQuery = useQuery(meQueryOptions());
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
-    // 퍼블리싱 단계라 수정 API는 아직 연결하지 않음
-    e.preventDefault();
+  if (!meQuery.data) {
+    return (
+      <main className="mx-auto w-full max-w-332 px-6 pt-8 pb-16">
+        <p className="text-sm text-gray-500">
+          {meQuery.isError
+            ? "내 정보를 불러오지 못했어요."
+            : "내 정보를 불러오는 중이에요."}
+        </p>
+      </main>
+    );
+  }
+
+  // 데이터가 도착한 뒤에 폼을 렌더링해야 useState 초기값에 실제 닉네임이 들어감
+  return <MyEditForm member={meQuery.data} />;
+}
+
+function MyEditForm({ member }: { member: MemberInfo }) {
+  const [nickname, setNickname] = useState(member.nickname);
+  const updateMeMutation = useUpdateMeMutation();
+  const trimmedNickname = nickname.trim();
+  const canSubmit =
+    trimmedNickname.length >= 2 && trimmedNickname.length <= 12;
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!canSubmit || updateMeMutation.isPending) return;
+
+    updateMeMutation.mutate({ nickname: trimmedNickname });
   };
 
   return (
@@ -27,9 +55,10 @@ export function MyEditPage() {
           </div>
           <button
             type="submit"
-            className="h-10 shrink-0 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white"
+            disabled={!canSubmit || updateMeMutation.isPending}
+            className="h-10 shrink-0 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300"
           >
-            변경사항 저장
+            {updateMeMutation.isPending ? "저장 중" : "변경사항 저장"}
           </button>
         </div>
 
@@ -86,7 +115,7 @@ export function MyEditPage() {
               <input
                 id="edit-email"
                 type="email"
-                value={SAMPLE_MEMBER.email}
+                value={member.email}
                 readOnly
                 className={INPUT_CLASS}
               />

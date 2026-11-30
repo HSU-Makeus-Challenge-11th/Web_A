@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as authRequiredRouteRouteImport } from './routes/(auth-required)/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -20,6 +21,10 @@ import { Route as authRequiredMyEditRouteImport } from './routes/(auth-required)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authRequiredRouteRoute = authRequiredRouteRouteImport.update({
+  id: '/(auth-required)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -43,14 +48,14 @@ const MoviesMovieIdRoute = MoviesMovieIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const authRequiredMyIndexRoute = authRequiredMyIndexRouteImport.update({
-  id: '/(auth-required)/my/',
+  id: '/my/',
   path: '/my/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => authRequiredRouteRoute,
 } as any)
 const authRequiredMyEditRoute = authRequiredMyEditRouteImport.update({
-  id: '/(auth-required)/my/edit',
+  id: '/my/edit',
   path: '/my/edit',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => authRequiredRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -74,6 +79,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/(auth-required)': typeof authRequiredRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
@@ -103,6 +109,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/(auth-required)'
     | '/login'
     | '/search'
     | '/signup'
@@ -113,12 +120,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  authRequiredRouteRoute: typeof authRequiredRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
   MoviesMovieIdRoute: typeof MoviesMovieIdRoute
-  authRequiredMyEditRoute: typeof authRequiredMyEditRoute
-  authRequiredMyIndexRoute: typeof authRequiredMyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,6 +134,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth-required)': {
+      id: '/(auth-required)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authRequiredRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -163,26 +176,38 @@ declare module '@tanstack/react-router' {
       path: '/my'
       fullPath: '/my/'
       preLoaderRoute: typeof authRequiredMyIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof authRequiredRouteRoute
     }
     '/(auth-required)/my/edit': {
       id: '/(auth-required)/my/edit'
       path: '/my/edit'
       fullPath: '/my/edit'
       preLoaderRoute: typeof authRequiredMyEditRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof authRequiredRouteRoute
     }
   }
 }
 
+interface authRequiredRouteRouteChildren {
+  authRequiredMyEditRoute: typeof authRequiredMyEditRoute
+  authRequiredMyIndexRoute: typeof authRequiredMyIndexRoute
+}
+
+const authRequiredRouteRouteChildren: authRequiredRouteRouteChildren = {
+  authRequiredMyEditRoute: authRequiredMyEditRoute,
+  authRequiredMyIndexRoute: authRequiredMyIndexRoute,
+}
+
+const authRequiredRouteRouteWithChildren =
+  authRequiredRouteRoute._addFileChildren(authRequiredRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  authRequiredRouteRoute: authRequiredRouteRouteWithChildren,
   LoginRoute: LoginRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
   MoviesMovieIdRoute: MoviesMovieIdRoute,
-  authRequiredMyEditRoute: authRequiredMyEditRoute,
-  authRequiredMyIndexRoute: authRequiredMyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

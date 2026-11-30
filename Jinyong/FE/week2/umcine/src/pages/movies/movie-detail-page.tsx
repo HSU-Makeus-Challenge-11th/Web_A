@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import { getMovieDetail } from '../../api/movies/get-movie-detail';
-import { BookmarkButton } from '../../components/bookmark-button';
+import { queryKeys } from '../../api/query-keys';
+import { FavoriteButton } from '../../components/movies/favorite-button';
 import { formatRuntime } from '../../utils/movies/format-runtime';
 import { getMovieDetailErrorMessage } from '../../utils/movies/get-movie-detail-error-message';
 import { getTmdbBackdropUrl, getTmdbPosterUrl } from '../../utils/movies/tmdb-image';
@@ -12,7 +13,7 @@ export function MovieDetailPage() {
   const isValidMovieId = Number.isInteger(parsedMovieId) && parsedMovieId > 0;
 
   const movieDetailQuery = useQuery({
-    queryKey: ['movies', 'detail', parsedMovieId],
+    queryKey: queryKeys.movieDetail(parsedMovieId),
     queryFn: () => getMovieDetail(parsedMovieId),
     enabled: isValidMovieId,
   });
@@ -98,8 +99,8 @@ export function MovieDetailPage() {
             {movie.tagline}
           </h2>
           <p className="text-[15px] leading-relaxed text-gray-500">{movie.overview}</p>
-          <div className="mt-1 flex h-10 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white">
-            <BookmarkButton movieId={movie.id} />
+          <div className="mt-1">
+            <FavoriteButton movieId={movie.id} />
           </div>
         </div>
 

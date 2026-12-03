@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { MovieDetailPage } from '../../../screens/movies/movie-detail-page';
+import { MovieDetailPage } from '../../screens/movies/movie-detail-page';
 
 export const metadata: Metadata = {
   title: '영화 상세',
 };
 
-export default function MovieDetail({ params }: PageProps<'/movies/[movieId]'>) {
+export default function MovieDetail() {
   return (
     <Suspense
       fallback={
@@ -15,12 +15,7 @@ export default function MovieDetail({ params }: PageProps<'/movies/[movieId]'>) 
         </main>
       }
     >
-      <MovieDetailScreen params={params} />
+      <MovieDetailPage />
     </Suspense>
   );
-}
-
-async function MovieDetailScreen({ params }: Pick<PageProps<'/movies/[movieId]'>, 'params'>) {
-  const { movieId } = await params;
-  return <MovieDetailPage movieId={movieId} />;
 }

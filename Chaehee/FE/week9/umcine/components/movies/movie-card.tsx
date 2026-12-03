@@ -17,7 +17,7 @@ function MovieCard({ movie }: MovieCardProps) {
 
   return (
     <div className="relative">
-      <Link href={`/movies/${movie.id}`} className="flex flex-col gap-2">
+      <Link href={`/movies?id=${movie.id}`} className="flex flex-col gap-2">
         {posterUrl ? (
           <img
             className="block aspect-[7/8] w-full rounded-xl object-cover"

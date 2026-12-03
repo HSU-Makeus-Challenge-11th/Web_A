@@ -78,7 +78,7 @@ export function FavoriteMovies() {
 
           return (
             <li key={movieId}>
-              <Link href={`/movies/${movie.id}`} className="flex flex-col gap-2">
+              <Link href={`/movies?id=${movie.id}`} className="flex flex-col gap-2">
                 {posterUrl ? (
                   <img
                     src={posterUrl}

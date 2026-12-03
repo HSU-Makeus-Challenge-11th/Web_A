@@ -136,7 +136,7 @@ export function SearchPage() {
                         {movie.overview}
                       </p>
                       <div className="mt-3 flex items-center gap-4 text-sm font-semibold">
-                        <Link href={`/movies/${movie.id}`} className="text-blue-600">
+                        <Link href={`/movies?id=${movie.id}`} className="text-blue-600">
                           상세 보기 →
                         </Link>
                         <div className="rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-900">

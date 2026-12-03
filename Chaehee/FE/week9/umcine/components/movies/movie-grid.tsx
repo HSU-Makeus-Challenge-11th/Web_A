@@ -1,4 +1,4 @@
-import type { TmdbMovieListItem } from '../../api/movies/models';
+import type { TmdbMovieListItem } from '../../apis/movies/models';
 import MovieCard from './movie-card';
 
 interface MovieGridProps {

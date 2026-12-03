@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { checkNickname } from '../../api/members/check-nickname';
-import type { MemberInfo } from '../../api/members/me';
+import { checkNickname } from '../../apis/members/check-nickname';
+import type { MemberInfo } from '../../apis/members/me';
 import { useMeQuery } from '../../hooks/use-me-query';
 import { useUpdateMeMutation } from '../../hooks/use-update-me-mutation';
 import { cn } from '../../utils/cn';

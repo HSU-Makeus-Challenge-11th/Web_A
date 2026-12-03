@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { TmdbMovieListItem } from '../../api/movies/models';
+import type { TmdbMovieListItem } from '../../apis/movies/models';
 import { useFavoritesQuery } from '../../hooks/use-favorites-query';
 import { getTmdbPosterUrl } from '../../utils/movies/tmdb-image';
 import { BookmarkButton } from '../bookmark-button';
@@ -17,7 +17,7 @@ function MovieCard({ movie }: MovieCardProps) {
 
   return (
     <div className="relative">
-      <Link href={`/movies?id=${movie.id}`} className="flex flex-col gap-2">
+      <Link href={`/movies/${movie.id}`} className="flex flex-col gap-2">
         {posterUrl ? (
           <img
             className="block aspect-[7/8] w-full rounded-xl object-cover"

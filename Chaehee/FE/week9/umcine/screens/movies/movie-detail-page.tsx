@@ -2,8 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { getMovieDetail } from '../../api/movies/get-movie-detail';
+import { getMovieDetail } from '../../apis/movies/get-movie-detail';
 import { BookmarkButton } from '../../components/bookmark-button';
 import { MyRatingPanel } from '../../components/movies/my-rating-panel';
 import { useFavoriteStatusQuery } from '../../hooks/use-favorites-query';
@@ -11,8 +10,12 @@ import { formatRuntime } from '../../utils/movies/format-runtime';
 import { getMovieDetailErrorMessage } from '../../utils/movies/get-movie-detail-error-message';
 import { getTmdbBackdropUrl, getTmdbPosterUrl } from '../../utils/movies/tmdb-image';
 
-export function MovieDetailPage() {
-  const parsedMovieId = Number(useSearchParams().get('id'));
+interface MovieDetailPageProps {
+  movieId: string;
+}
+
+export function MovieDetailPage({ movieId }: MovieDetailPageProps) {
+  const parsedMovieId = Number(movieId);
   const isValidMovieId = Number.isInteger(parsedMovieId) && parsedMovieId > 0;
 
   const movieDetailQuery = useQuery({

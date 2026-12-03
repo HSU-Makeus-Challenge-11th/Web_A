@@ -3,7 +3,7 @@
 import { useQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useState } from 'react';
-import { getMovieDetail } from '../../api/movies/get-movie-detail';
+import { getMovieDetail } from '../../apis/movies/get-movie-detail';
 import { useFavoritesQuery } from '../../hooks/use-favorites-query';
 import { getTmdbPosterUrl } from '../../utils/movies/tmdb-image';
 import Pagination from '../movies/pagination';
@@ -78,7 +78,7 @@ export function FavoriteMovies() {
 
           return (
             <li key={movieId}>
-              <Link href={`/movies?id=${movie.id}`} className="flex flex-col gap-2">
+              <Link href={`/movies/${movie.id}`} className="flex flex-col gap-2">
                 {posterUrl ? (
                   <img
                     src={posterUrl}

@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { getMovies } from '../../api/movies/get-movies';
+import { getMovies } from '../../apis/movies/get-movies';
 import MovieGrid from '../../components/movies/movie-grid';
 import Pagination from '../../components/movies/pagination';
 import { useViewSettingsStore, type MovieSortOrder } from '../../stores/view-settings-store';

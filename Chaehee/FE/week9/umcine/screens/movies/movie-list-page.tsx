@@ -40,7 +40,7 @@ export function MovieListPage() {
   return (
     <main className="mx-auto w-full max-w-[1328px] px-6 pb-16 pt-8">
       <div className="mb-6 flex items-end justify-between gap-4">
-        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">영화 목록</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">지금 인기 있는 영화</h1>
         <div className="flex gap-2">
           {sortOptions.map((option) => (
             <button

@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useState, type SubmitEvent } from 'react';
-import { checkEmail } from '../../api/members/check-email';
-import { checkNickname } from '../../api/members/check-nickname';
+import { checkEmail } from '../../apis/members/check-email';
+import { checkNickname } from '../../apis/members/check-nickname';
 import { useSignupMutation } from '../../hooks/use-signup-mutation';
 import { cn } from '../../utils/cn';
 

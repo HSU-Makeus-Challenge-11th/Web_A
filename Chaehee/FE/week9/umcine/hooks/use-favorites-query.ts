@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getFavoriteStatus, getFavorites } from '../api/favorites/favorites';
+import { getFavoriteStatus, getFavorites } from '../apis/favorites/favorites';
 import { useAuthStore } from '../stores/auth-store';
 
 export function useFavoritesQuery() {

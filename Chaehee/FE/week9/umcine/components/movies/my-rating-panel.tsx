@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { MemberRating } from '../../api/members/models';
+import type { MemberRating } from '../../apis/members/models';
 import {
   useDeleteRatingMutation,
   useMyMemberId,

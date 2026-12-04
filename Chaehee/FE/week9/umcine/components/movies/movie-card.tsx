@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { TmdbMovieListItem } from '../../api/movies/models';
+import type { TmdbMovieListItem } from '../../apis/movies/models';
 import { useFavoritesQuery } from '../../hooks/use-favorites-query';
 import { getTmdbPosterUrl } from '../../utils/movies/tmdb-image';
 import { BookmarkButton } from '../bookmark-button';

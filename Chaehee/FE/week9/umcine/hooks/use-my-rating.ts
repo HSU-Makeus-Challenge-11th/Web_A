@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getMemberRatings } from '../api/members/get-member-ratings';
-import { createRating, deleteRating, updateRating } from '../api/ratings/ratings';
+import { getMemberRatings } from '../apis/members/get-member-ratings';
+import { createRating, deleteRating, updateRating } from '../apis/ratings/ratings';
 import { useAuthStore } from '../stores/auth-store';
 import { getMemberIdFromToken } from '../utils/auth/get-member-id-from-token';
 

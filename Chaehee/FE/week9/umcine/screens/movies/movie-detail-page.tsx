@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { getMovieDetail } from '../../api/movies/get-movie-detail';
+import { getMovieDetail } from '../../apis/movies/get-movie-detail';
 import { BookmarkButton } from '../../components/bookmark-button';
 import { MyRatingPanel } from '../../components/movies/my-rating-panel';
 import { useFavoriteStatusQuery } from '../../hooks/use-favorites-query';

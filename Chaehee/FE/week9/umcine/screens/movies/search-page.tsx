@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type SubmitEvent } from 'react';
-import { searchMovies } from '../../api/movies/search-movies';
+import { searchMovies } from '../../apis/movies/search-movies';
 import { BookmarkButton } from '../../components/bookmark-button';
 import { useFavoritesQuery } from '../../hooks/use-favorites-query';
 import { cn } from '../../utils/cn';

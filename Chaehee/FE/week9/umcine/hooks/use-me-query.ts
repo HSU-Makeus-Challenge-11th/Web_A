@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getMe } from '../api/members/me';
+import { getMe } from '../apis/members/me';
 import { useAuthStore } from '../stores/auth-store';
 
 export function useMeQuery() {

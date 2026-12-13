@@ -1,0 +1,39 @@
+.auth-page {
+  flex: 1;
+  min-height: calc(100dvh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f7f9;
+  color: #191b1f;
+  padding: 48px 24px;
+}
+.auth-panel { width: 100%; max-width: 430px; }
+.auth-panel h1 { margin: 0 0 18px; font-size: 32px; line-height: 1.25; font-weight: 750; letter-spacing: -1.3px; }
+.auth-panel form, .auth-panel fieldset { display: flex; flex-direction: column; gap: 16px; }
+.auth-panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.auth-panel label { display: block; font-size: 13px; line-height: 18px; font-weight: 700; margin-bottom: 7px; }
+.auth-panel input { width: 100%; min-width: 0; height: 49px; padding: 0 15px; border: 1px solid #dfe3eb; border-radius: 8px; background: white; color: #191b1f; outline: none; font-size: 14px; }
+.auth-panel input::placeholder { color: #929cad; }
+.auth-panel input:focus { border-color: #2862f5; box-shadow: 0 0 0 2px #2862f51a; }
+.auth-panel input:disabled { background: #f0f2f5; }
+.auth-panel input[aria-invalid="true"] { border-color: #dc2626; }
+.auth-panel .duplicate-row { position: relative; display: flex; }
+.auth-panel .duplicate-row input { padding-right: 90px; }
+.auth-panel .duplicate-row button { position: absolute; right: 15px; top: 0; height: 49px; color: #2563ff; background: transparent; border: 0; font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
+.auth-panel .duplicate-row button:disabled { cursor: not-allowed; opacity: .5; }
+.auth-panel .auth-feedback { margin: 5px 0 0; font-size: 11px; line-height: 15px; }
+.auth-panel .auth-feedback:empty { display: none; }
+.auth-panel .auth-submit { width: 100%; height: 47px; border: 0; border-radius: 7px; background: #2860ee; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.auth-panel .auth-submit:disabled { cursor: not-allowed; opacity: .65; }
+.auth-panel .auth-submit:hover:enabled { background: #1d51d8; }
+.auth-switch { margin: 17px 0 0; text-align: center; color: #687182; font-size: 13px; line-height: 20px; }
+.auth-switch a { color: #2563ff; font-weight: 700; }
+.auth-icon-input { position: relative; }
+.auth-icon-input svg { position: absolute; top: 17px; left: 15px; width: 15px; height: 15px; color: #667085; }
+.auth-icon-input input { padding-left: 35px; }
+.auth-status { color: #687182; font-size: 13px; }
+@media (max-width: 600px) {
+  .auth-page { min-height: calc(100dvh - 90px); padding: 40px 24px; }
+  .auth-panel h1 { font-size: 28px; }
+}

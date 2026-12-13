@@ -3,7 +3,7 @@ import type { Movie } from "../../types/movie";
 import { BookmarkButton } from "../bookmark-button";
 
 interface MovieCardProps {
-  movie: Movie;
+  movie: Pick<Movie, "id" | "title" | "releaseDate" | "posterPath">;
 }
 
 export default function MovieCard({

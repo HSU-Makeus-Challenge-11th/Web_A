@@ -37,3 +37,7 @@ out/
 .vscode/
 
 .gradle-user
+
+.pem
+.env.local
+.env.production

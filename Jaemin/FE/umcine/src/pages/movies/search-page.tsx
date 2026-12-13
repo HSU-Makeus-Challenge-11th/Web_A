@@ -1,8 +1,10 @@
 import { BookmarkButton } from "../../components/bookmark-button";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useRef, useState, type SubmitEvent } from "react";
-import { movies } from "../../data/movies";
+import { useQuery } from "@tanstack/react-query";
+import { movieSearchQueryOptions } from "../../api/movies/movie-query-options";
 import { cn } from "../../utils/cn";
+import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 
 function SearchForm({ query, hasQuery }: { query: string; hasQuery: boolean }) {
   const [searchText, setSearchText] = useState(query);
@@ -40,12 +42,13 @@ function SearchForm({ query, hasQuery }: { query: string; hasQuery: boolean }) {
 }
 
 export function SearchPage() {
-  const { query = "" } = useSearch({ from: "/search" });
-  const keyword = query.trim().toLowerCase();
-  const hasQuery = keyword.length > 0;
-  const results = hasQuery
-    ? movies.filter((movie) => movie.title.toLowerCase().includes(keyword) || movie.originalTitle.toLowerCase().includes(keyword))
-    : [];
+  const { query } = useSearch({ from: "/search" });
+  const normalizedQuery = query?.trim() ?? "";
+  const hasQuery = normalizedQuery.length > 0;
+
+  const searchQuery = useQuery(movieSearchQueryOptions(normalizedQuery));
+
+  const searchResults = searchQuery.data?.results ?? [];
 
   return (
     <main className="w-full flex-1 bg-[#f6f7f9]">
@@ -53,30 +56,37 @@ export function SearchPage() {
         <h1 className={cn("font-bold tracking-tight", hasQuery ? "mb-4 text-3xl" : "mb-7 text-center text-2xl sm:text-4xl")}>
           {hasQuery ? "영화 검색" : "어떤 영화를 찾고 있나요?"}
         </h1>
-        <SearchForm key={query} query={query} hasQuery={hasQuery} />
+        <SearchForm key={query} query={query ?? ""} hasQuery={hasQuery} />
 
-        {!hasQuery ? (
+        {!normalizedQuery ? (
           <p className="mt-4 text-center text-sm text-gray-500">검색어를 입력해 주세요.</p>
+        ) : searchQuery.isLoading ? (
+          <p role="status" className="py-20 text-center text-sm text-gray-500">검색 결과를 불러오는 중이에요.</p>
+        ) : searchQuery.isError ? (
+          <div className="py-20 text-center text-sm text-gray-500">
+            <p role="alert">{searchQuery.error.message}</p>
+            <button type="button" className="mt-3 cursor-pointer rounded-md border px-4 py-2" onClick={() => void searchQuery.refetch()}>다시 시도</button>
+          </div>
         ) : (
           <>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e1e5eb] pb-3">
-              <h2 className="min-w-0 break-words text-sm font-semibold">‘{query.trim()}’ 검색 결과</h2>
-              <p role="status" className="text-xs text-gray-400">영화 {results.length}편</p>
+              <h2 className="min-w-0 break-words text-sm font-semibold">‘{normalizedQuery}’ 검색 결과</h2>
+              <p role="status" className="text-xs text-gray-400">영화 {searchResults.length}편</p>
             </div>
-            {results.length === 0 ? (
+            {searchQuery.isSuccess && searchResults.length === 0 ? (
               <p className="py-20 text-center text-sm text-gray-500">검색 결과가 없어요.</p>
             ) : (
               <ul className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
-                {results.map((movie) => (
+                {searchResults.map((movie) => (
                   <li key={movie.id} className="flex min-w-0 gap-4 border-b border-[#e1e5eb] py-4">
                     <Link to="/movies/$movieId" params={{ movieId: String(movie.id) }} className="w-24 shrink-0 sm:w-28">
-                      <img className="aspect-[2/3] w-full rounded-lg object-cover" src={movie.posterPath} alt={`${movie.title} 포스터`} />
+                      <img className="aspect-[2/3] w-full rounded-lg object-cover" src={getTmdbPosterUrl(movie.poster_path) ?? "/icons/movie-icons/movie.svg"} alt={`${movie.title} 포스터`} />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col py-1">
                       <h3 className="text-sm font-bold">{movie.title}</h3>
                       <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-gray-400">
-                        <p>{movie.originalTitle}</p>
-                        <p>{movie.releaseDate}</p>
+                        <p>{movie.original_title}</p>
+                        <p>{movie.release_date}</p>
                       </div>
                       <p className="mt-2 text-xs leading-5 text-gray-500">{movie.overview}</p>
                       <BookmarkButton movieId={movie.id} />

@@ -1,13 +1,24 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { movieListQueryOptions } from "../../api/movies/movie-query-options";
+import { toMovieCard } from "../../utils/movies/to-movie-card";
 import MovieGrid from "../../components/movies/movie-grid";
 import Pagination from "../../components/movies/pagination";
-import { movies } from "../../data/movies";
 import { useDisplayStore } from "../../stores/display-store";
 
 export function MovieListPage() {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [page, setPage] = useState(1);
   const cardSize = useDisplayStore((state) => state.cardSize);
   const setCardSize = useDisplayStore((state) => state.setCardSize);
+
+  const moviesQuery = useQuery(movieListQueryOptions(page));
+
+  const movies = moviesQuery.data?.results ?? [];
+  const totalPages = moviesQuery.data?.total_pages ?? 0;
+
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+  };
 
   return (
     <main className="mx-auto w-full max-w-[1120px] px-4 py-8 sm:px-6 sm:py-12">
@@ -29,9 +40,21 @@ export function MovieListPage() {
         </div>
       </div>
 
-      <MovieGrid movies={movies} cardSize={cardSize} />
-
-      <Pagination currentPage={currentPage} onPageChange={setCurrentPage} />
+      {moviesQuery.isPending ? (
+        <p role="status">영화 목록을 불러오는 중이에요.</p>
+      ) : moviesQuery.isError ? (
+        <div>
+          <p role="alert">{moviesQuery.error.message}</p>
+          <button type="button" className="mt-3 cursor-pointer rounded-md border px-4 py-2" onClick={() => void moviesQuery.refetch()}>다시 시도</button>
+        </div>
+      ) : movies.length === 0 ? (
+        <p role="status">표시할 영화가 없어요.</p>
+      ) : (
+        <>
+          <MovieGrid movies={movies.map(toMovieCard)} cardSize={cardSize} />
+          <Pagination currentPage={page} onPageChange={handlePageChange} totalPages={totalPages} />
+        </>
+      )}
 
     </main>
   );

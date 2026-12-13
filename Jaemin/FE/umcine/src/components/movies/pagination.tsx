@@ -3,10 +3,12 @@ import { cn } from "../../utils/cn";
 interface PaginationProps {
   currentPage: number;
   onPageChange: (page: number) => void;
+  totalPages?: number;
 }
 
-export default function Pagination({ currentPage, onPageChange }: PaginationProps) {
-  const pages = [1, 2, 3, 4, 5];
+export default function Pagination({ currentPage, onPageChange, totalPages = 5 }: PaginationProps) {
+  const startPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+  const pages = Array.from({ length: Math.min(5, totalPages) }, (_, index) => startPage + index);
   const buttonClass = "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#dddddd] bg-white disabled:cursor-default disabled:opacity-40";
 
   return (
@@ -35,9 +37,9 @@ export default function Pagination({ currentPage, onPageChange }: PaginationProp
 
       <button
         type="button"
-        disabled={currentPage === 5}
+        disabled={currentPage >= totalPages}
         className={buttonClass}
-        onClick={() => onPageChange(Math.min(5, currentPage + 1))}
+        onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
       >
         <img className="size-4" src="/icons/movie-icons/chevron-right.svg" alt="다음 페이지" />
       </button>

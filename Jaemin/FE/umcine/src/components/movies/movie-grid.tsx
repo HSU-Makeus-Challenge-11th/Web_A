@@ -4,7 +4,7 @@ import type { CardSize } from "../../stores/display-store";
 import { cn } from "../../utils/cn";
 
 interface MovieGridProps {
-  movies: Movie[];
+  movies: Pick<Movie, "id" | "title" | "releaseDate" | "posterPath">[];
   cardSize?: CardSize;
 }
 
